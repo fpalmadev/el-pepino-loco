@@ -5,22 +5,6 @@ const MONTO_MINIMO_ENVIO = 50000;
 // Costo fijo del envío a domicilio.
 const COSTO_ENVIO = 3500;
 
-// Número del local WhatsApp.
-const NUMERO_WHATSAPP = "5492996355279";
-
-// Feriados cargados manualmente.
-// Se pueden ampliar según el año correspondiente.
-const feriados = [
-    "2026-01-01",
-    "2026-03-24",
-    "2026-04-02",
-    "2026-05-01",
-    "2026-05-25",
-    "2026-06-20",
-    "2026-07-09",
-    "2026-12-25"
-];
-
 // Elementos principales del formulario.
 const formularioPedido = document.querySelector("#formulario_pedido");
 
@@ -33,7 +17,6 @@ const fecha = document.querySelector("#fecha");
 const fechasDisponibles = document.querySelector("#fechas_disponibles");
 const horario = document.querySelector("#horario");
 const pago = document.querySelector("#pago");
-const observaciones = document.querySelector("#observaciones");
 const aceptaCondiciones = document.querySelector("#acepta_condiciones");
 
 
@@ -166,7 +149,7 @@ function validarPedido(event) {
                              condicionesValidas;
 
     if (formularioValido) {
-        enviarPedidoPorWhatsApp();
+        mostrarConfirmacionDemo();
     }
 }
 
@@ -315,6 +298,7 @@ function limpiarCampoInvalido(campo) {
 function limpiarMensajes() {
 
     mensajeFormulario.textContent = "";
+    mensajeFormulario.classList.remove("confirmacion_demo");
 
     errorNombre.textContent = "";
     errorTelefono.textContent = "";
@@ -341,36 +325,17 @@ function limpiarMensajes() {
 
     - Lunes a sábado son hábiles.
     - Domingo no es hábil.
-    - Los feriados cargados en el array tampoco son hábiles.
+    Esta demo no contempla feriados; no hay entregas reales.
 */
 function esDiaHabil(fechaEvaluada) {
-
-    const diaSemana = fechaEvaluada.getDay();
-
-    const anio = fechaEvaluada.getFullYear();
-    const mes = String(fechaEvaluada.getMonth() + 1).padStart(2, "0");
-    const dia = String(fechaEvaluada.getDate()).padStart(2, "0");
-
-    const fechaFormateada = anio + "-" + mes + "-" + dia;
-
-    let diaHabil = true;
-
-    if (diaSemana === 0) {
-        diaHabil = false;
-    }
-
-    if (feriados.includes(fechaFormateada)) {
-        diaHabil = false;
-    }
-
-    return diaHabil;
+    return fechaEvaluada.getDay() !== 0;
 }
 
 /*
     Genera los próximos 5 días hábiles.
 
     Empieza a contar desde mañana.
-    No incluye domingos ni feriados.
+    No incluye domingos. Las fechas son ilustrativas.
 */
 function obtenerProximosDiasHabiles() {
 
@@ -439,7 +404,7 @@ function validarAceptaCondiciones() {
     let condicionesValidas = true;
 
     if (!aceptaCondiciones.checked) {
-        errorCondiciones.textContent = "Debés aceptar que el pedido será confirmado por WhatsApp.";
+        errorCondiciones.textContent = "Confirmá que entendés que esta es una simulación.";
         marcarCampoInvalido(aceptaCondiciones);
         condicionesValidas = false;
     }
@@ -472,7 +437,7 @@ function configurarCalendarioFechasPermitidas() {
     Valida la fecha apenas el usuario la selecciona.
 
     Si el usuario elige una fecha no permitida,
-    por ejemplo domingo o feriado dentro del rango,
+    por ejemplo domingo dentro del rango,
     se muestra un error y se limpia el campo.
 */
 function validarFechaSeleccionada() {
@@ -633,144 +598,11 @@ function mostrarTotalesResumenPedido() {
 }
 
 /*
-    Envía el pedido por WhatsApp.
-
-    Primero arma el mensaje.
-    Luego lo codifica para usarlo dentro de una URL.
-    Finalmente abre WhatsApp en una nueva pestaña.
+    Confirma el recorrido de la demo sin enviar ni guardar datos del formulario.
+    El carrito continúa en localStorage para que se pueda seguir explorando.
 */
-function enviarPedidoPorWhatsApp() {
-
-    const mensaje = armarMensajePedido();
-    const mensajeCodificado = encodeURIComponent(mensaje);
-
-    const urlWhatsApp = "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + mensajeCodificado;
-
-    window.open(urlWhatsApp, "_blank");
-}
-
-/*
-    Arma el mensaje completo del pedido para WhatsApp.
-
-    Usa saltos de línea, separadores y formato simple
-    para que el pedido llegue más claro y ordenado.
-*/
-function armarMensajePedido() {
-
-    let mensaje = "";
-
-    mensaje = mensaje + "────────────────────\n";
-    mensaje = mensaje + "*PEDIDO - EL PEPINO LOCO*\n";
-    mensaje = mensaje + "────────────────────\n";
-
-    mensaje = mensaje + "*DATOS DEL CLIENTE*\n\n";
-    mensaje = mensaje + "Nombre : " + nombre.value.trim() + "\n";
-    mensaje = mensaje + "Teléfono : " + telefono.value.trim() + "\n";
-    mensaje = mensaje + "Modalidad : " + obtenerTextoModalidad() + "\n";
-
-    if (modalidad.value === "envio") {
-        mensaje = mensaje + "Dirección : " + direccion.value.trim() + "\n";
-    }
-
-    mensaje = mensaje + "Fecha : " + formatearFechaParaMostrar(fecha.value) + "\n";
-    mensaje = mensaje + "Horario : " + horario.value + "\n";
-    mensaje = mensaje + "Medio de pago : " + obtenerTextoPago() + "\n";
-
-    mensaje = mensaje + "────────────────────\n";
-    mensaje = mensaje + "*PRODUCTOS DEL PEDIDO*\n";
-    mensaje = mensaje + "────────────────────\n";
-
-    carrito.forEach(producto => {
-
-        const subtotal = producto.precio * producto.cantidad;
-
-        mensaje = mensaje + "• *" + producto.nombre + "*\n";
-        mensaje = mensaje + "  Cantidad : " + formatearCantidad(producto.cantidad, producto.unidad) + "\n";
-        mensaje = mensaje + "  Precio unitario : " + formatearPrecio(producto.precio) + "\n";
-        mensaje = mensaje + "  Subtotal : " + formatearPrecio(subtotal) + "\n\n";
-
-    });
-
-    mensaje = mensaje + "────────────────────\n";
-    mensaje = mensaje + "*• Subtotal productos: " + formatearPrecio(calcularTotalCarrito()) + "*\n";
-
-    if (modalidad.value === "envio") {
-        mensaje = mensaje + " Costo de envío : " + formatearPrecio(calcularCostoEnvio()) + "\n\n";
-    } else {
-        mensaje = mensaje + " Costo de envío : No aplica\n\n";
-    }
-
-    mensaje = mensaje + "*• TOTAL FINAL : " + formatearPrecio(calcularTotalFinalPedido()) + "*\n";
-    
-    if (!campoVacio(observaciones.value)) {
-        mensaje = mensaje + "\n*• OBSERVACIONES :*\n";
-        mensaje = mensaje + observaciones.value.trim() + "\n";
-    }
-
-    mensaje = mensaje + "\n Pedido generado desde la web.";
-
-    return mensaje;
-}
-
-/*
-    Devuelve el texto visible de la modalidad seleccionada.
-*/
-function obtenerTextoModalidad() {
-
-    let textoModalidad = "";
-
-    if (modalidad.value === "retiro") {
-        textoModalidad = "Retiro en local";
-    } else if (modalidad.value === "envio") {
-        textoModalidad = "Envío a domicilio";
-    }
-
-    return textoModalidad;
-}
-
-/*
-    Devuelve el texto visible del medio de pago seleccionado.
-*/
-function obtenerTextoPago() {
-
-    let textoPago = "";
-
-    if (pago.value === "efectivo") {
-        textoPago = "Efectivo";
-    } else if (pago.value === "transferencia") {
-        textoPago = "Transferencia";
-    } else if (pago.value === "mercado_pago") {
-        textoPago = "Mercado Pago";
-    }
-
-    return textoPago;
-}
-
-/*
-    Calcula el costo de envío.
-
-    Si la modalidad es envío a domicilio, devuelve el costo fijo.
-    Si la modalidad es retiro en local, devuelve 0.
-*/
-function calcularCostoEnvio() {
-
-    let costoEnvio = 0;
-
-    if (modalidad.value === "envio") {
-        costoEnvio = COSTO_ENVIO;
-    }
-
-    return costoEnvio;
-}
-
-/*
-    Calcula el total final del pedido.
-
-    Suma el total de productos más el costo de envío,
-    si corresponde.
-*/
-function calcularTotalFinalPedido() {
-
-    return calcularTotalCarrito() + calcularCostoEnvio();
-
+function mostrarConfirmacionDemo() {
+    mensajeFormulario.textContent = "Simulación completada. No se envió ni guardó ningún pedido. El carrito sigue disponible para continuar probando la demo.";
+    mensajeFormulario.classList.add("confirmacion_demo");
+    mensajeFormulario.scrollIntoView({ behavior: "smooth", block: "center" });
 }

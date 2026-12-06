@@ -1,15 +1,34 @@
-﻿# El Pepino Loco
+# El Pepino Loco
 
-Sitio web de una verdulería desarrollado con HTML, CSS y JavaScript como proyecto de la Tecnicatura en Desarrollo Web de la UNCo.
+Sitio web de una verdulería y frutería desarrollado como proyecto de la Tecnicatura en Desarrollo Web de la Universidad Nacional del Comahue. Implementé el catálogo, los filtros, las ofertas, el carrito y el flujo de preparación de pedidos con HTML, CSS y JavaScript.
 
 ## Funcionalidades
 
-- Catálogo de productos con filtros por categoría.
-- Ofertas y carrito de compras.
-- Cantidades por unidad y en fracciones de 250 g.
-- Persistencia del carrito mediante localStorage.
+- Catálogo de productos con filtros por categoría y subcategoría.
+- Sección de ofertas y tarjetas de productos generadas con JavaScript.
+- Carrito para agregar, ajustar o quitar productos, con cantidades por unidad o en incrementos de 250 g.
+- Persistencia del carrito en `localStorage` al recargar o cambiar de página.
+- Resumen de pedido con modalidad de entrega, costo de envío y validaciones de formulario.
 - Diseño adaptable a distintas pantallas.
 
-## Cómo verlo
+## Recorrido sugerido
 
-Abrí `index.html` en un navegador.
+1. Entrá al catálogo y filtrá una categoría.
+2. Agregá productos y cambiá sus cantidades desde el carrito.
+3. Revisá las ofertas y el resumen del pedido.
+
+## Tecnologías y decisiones
+
+El proyecto utiliza HTML semántico, CSS propio y JavaScript sin framework ni dependencias de instalación. Los productos se definen en un arreglo de objetos; el catálogo, las ofertas y las tarjetas se construyen a partir de esos datos. El carrito se guarda en el navegador con `localStorage`.
+
+## Cómo ejecutarlo
+
+Cloná el repositorio y abrí `index.html` en un navegador. También podés servir la carpeta con un servidor estático local, por ejemplo con la extensión Live Server de VS Code.
+
+## Alcance
+
+Es un proyecto académico de frontend. No tiene base de datos, autenticación ni pasarela de pagos. Los productos, precios, horarios y condiciones de entrega forman parte de la demostración y pueden no estar actualizados.
+
+## Autor
+
+[Franco Palma](https://github.com/fpalmadev) · Tecnicatura en Desarrollo Web, UNCo.

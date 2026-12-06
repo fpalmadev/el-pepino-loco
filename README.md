@@ -2,6 +2,8 @@
 
 Sitio web de una verdulería y frutería desarrollado como proyecto de la Tecnicatura en Desarrollo Web de la Universidad Nacional del Comahue. Implementé el catálogo, los filtros, las ofertas, el carrito y el flujo de preparación de pedidos con HTML, CSS y JavaScript.
 
+**Demo de portafolio:** los pedidos se simulan dentro del navegador. No se envían datos, no se procesan pagos y los precios y condiciones son ilustrativos.
+
 ## Funcionalidades
 
 - Catálogo de productos con filtros por categoría y subcategoría.
@@ -15,7 +17,7 @@ Sitio web de una verdulería y frutería desarrollado como proyecto de la Tecnic
 
 1. Entrá al catálogo y filtrá una categoría.
 2. Agregá productos y cambiá sus cantidades desde el carrito.
-3. Revisá las ofertas y el resumen del pedido.
+3. Revisá las ofertas y el resumen del pedido. Completá el formulario con datos ficticios para ver la confirmación simulada.
 
 ## Tecnologías y decisiones
 
@@ -27,7 +29,7 @@ Cloná el repositorio y abrí `index.html` en un navegador. También podés serv
 
 ## Alcance
 
-Es un proyecto académico de frontend. No tiene base de datos, autenticación ni pasarela de pagos. Los productos, precios, horarios y condiciones de entrega forman parte de la demostración y pueden no estar actualizados.
+Es un proyecto académico de frontend. No tiene base de datos, autenticación ni pasarela de pagos. El formulario no transmite ni guarda datos personales. El carrito permanece únicamente en el `localStorage` del navegador. Los productos, precios y condiciones de entrega son ilustrativos.
 
 ## Autor
 

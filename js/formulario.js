@@ -185,7 +185,7 @@ function validarCarritoConProductos() {
     let carritoValido = true;
 
     if (carrito.length === 0) {
-        mensajeFormulario.textContent = "No podés enviar un pedido con el carrito vacío.";
+        mensajeFormulario.textContent = "Agregá productos al carrito para probar la simulación.";
         carritoValido = false;
     }
 

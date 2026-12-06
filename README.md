@@ -4,6 +4,8 @@ Sitio web de una verdulería y frutería desarrollado como proyecto de la Tecnic
 
 **Demo de portafolio:** los pedidos se simulan dentro del navegador. No se envían datos, no se procesan pagos y los precios y condiciones son ilustrativos.
 
+**[Ver la demo en vivo](https://fpalmadev.github.io/el-pepino-loco/)**
+
 ## Funcionalidades
 
 - Catálogo de productos con filtros por categoría y subcategoría.

@@ -1,0 +1,1465 @@
+/* =========================
+   ESTILOS GENERALES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f7ef;
+    color: #26351f;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+section h2 {
+    margin-bottom: 1rem;
+    color: #234d20;
+}
+
+.oculto {
+    display: none;
+}
+
+/* =========================
+   BOTONES GENERALES
+========================= */
+
+button,
+.boton_uno,
+.boton_dos {
+    display: inline-block;
+    border: none;
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+button,
+.boton_uno {
+    background-color: #2f6b2f;
+    color: white;
+}
+
+.boton_dos {
+    background-color: white;
+    color: #2f6b2f;
+    border: 2px solid #2f6b2f;
+}
+
+button:hover,
+.boton_uno:hover {
+    background-color: #234d20;
+    color: white;
+    opacity: 1;
+}
+
+.boton_dos:hover {
+    background-color: #2f6b2f;
+    color: white;
+    opacity: 1;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    min-height: 90px;
+    padding: 0.9rem 1.5rem;
+    background: linear-gradient(90deg, #1e3519, #2f6b2f);
+    color: white;
+    border-bottom: 4px solid #f4d35e;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    position: relative;
+    z-index: 20;
+}
+
+.nombre_sitio {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 230px;
+}
+
+.nombre_sitio img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 50%;
+    padding: 0.35rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.nombre_sitio a {
+    display: block;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.nombre_sitio p {
+    margin-top: 0.2rem;
+    color: #d9f2c4;
+    font-size: 0.95rem;
+}
+
+/* =========================
+   MENÚ PRINCIPAL
+========================= */
+
+.menu_principal {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.menu_principal ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.menu_principal a {
+    display: block;
+    padding: 0.55rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.menu_principal a:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: white;
+}
+
+.menu_principal a.activo {
+    background-color: #f4d35e;
+    color: #1e3519;
+    box-shadow: 0 2px 6px rgba(244, 211, 94, 0.35);
+}
+
+#enlace_carrito_header {
+    background-color: white;
+    color: #234d20;
+    font-weight: bold;
+}
+
+#enlace_carrito_header:hover,
+#enlace_carrito_header.activo {
+    background-color: #f4d35e;
+    color: #1e3519;
+}
+
+/* =========================
+   REDES DEL HEADER
+========================= */
+
+.redes_sociales_header {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 210px;
+}
+
+.redes_sociales_header a {
+    padding: 0.35rem 0.7rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #f4f7ef;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+.redes_sociales_header a:hover {
+    background-color: white;
+    color: #234d20;
+}
+
+/* =========================
+   CARRITO EN HEADER
+========================= */
+
+.item_carrito_header {
+    position: relative;
+}
+
+.contador_carrito {
+    display: inline-block;
+    min-width: 24px;
+    margin-left: 0.25rem;
+    padding: 0.1rem 0.4rem;
+    background-color: #b00020;
+    color: white;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.resumen_carrito_header {
+    position: absolute;
+    top: calc(100% + 0.7rem);
+    right: 0;
+    width: 320px;
+    max-width: calc(100vw - 2rem);
+    max-height: 75vh;
+    overflow: hidden;
+    padding: 1rem;
+    background-color: white;
+    color: #26351f;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    z-index: 30;
+}
+
+.resumen_carrito_header h3 {
+    color: #234d20;
+    margin-bottom: 0.7rem;
+}
+
+.resumen_carrito_header p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.lista_resumen_header {
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 0.4rem;
+}
+
+.item_resumen_header {
+    background-color: #f8fbf4;
+    border: 1px solid #d8e3d0;
+    border-radius: 8px;
+    padding: 0.7rem;
+    margin-bottom: 0.6rem;
+}
+
+.datos_item_resumen p {
+    margin-bottom: 0.2rem;
+}
+
+.datos_item_resumen p:first-child {
+    color: #234d20;
+    font-weight: bold;
+}
+
+.botones_item_resumen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+}
+
+.botones_item_resumen button {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+}
+
+.total_resumen_header {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    color: #234d20;
+    border-top: 1px solid #d8e3d0;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.btn_vaciar_resumen {
+    width: 100%;
+    margin-top: 0.7rem;
+    background-color: #b00020;
+}
+
+.btn_vaciar_resumen:hover {
+    background-color: #7a0016;
+    opacity: 1;
+}
+
+.menu_principal .link_carrito_completo {
+    display: block;
+    width: 100%;
+    margin-top: 0.8rem;
+    padding: 0.6rem;
+    background-color: #2f6b2f;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.menu_principal .link_carrito_completo:hover {
+    background-color: #234d20;
+    color: white;
+    border-radius: 6px;
+}
+
+/* =========================
+   SECCIONES GENERALES
+========================= */
+
+.titulo_pagina {
+    background-color: white;
+    border-left: 6px solid #7bb342;
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 10px rgba(38, 53, 31, 0.10);
+}
+
+.titulo_pagina h1 {
+    color: #234d20;
+    margin-bottom: 0.5rem;
+}
+
+.presentacion,
+.accesos_rapidos,
+.historia_local,
+.valores_local,
+.datos_contacto,
+.horarios,
+.ubicacion,
+.info_ofertas,
+.seccion_carrito {
+    background-color: white;
+    border: 1px solid #d8e3d0;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 10px rgba(38, 53, 31, 0.10);
+}
+
+/* =========================
+   BANNERS DE PÁGINAS
+========================= */
+
+.titulo_catalogo,
+.titulo_oferta,
+.titulo_nosotros,
+.titulo_contacto {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 220px;
+    padding: 3rem 2rem;
+    border-left: none;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.titulo_catalogo {
+    background-image: url("../img/sitio/banner_catalogo_2.png");
+        background-position: center 60%;
+}
+
+.titulo_oferta {
+    background-image: url("../img/sitio/banner_ofertas.png");
+        background-position: center 10%;
+}
+
+.titulo_nosotros {
+    background-image: url("../img/sitio/nosotros.png");
+        background-position: center 50%;
+}
+
+.titulo_contacto {
+    background-image: url("../img/sitio/contacto2.png");
+    background-position: center 30%;
+}
+
+.titulo_catalogo::before,
+.titulo_oferta::before,
+.titulo_nosotros::before,
+.titulo_contacto::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(50, 82, 43, 0.185);
+}
+
+.titulo_catalogo h1,
+.titulo_catalogo p,
+.titulo_oferta h1,
+.titulo_oferta p,
+.titulo_nosotros h1,
+.titulo_nosotros p,
+.titulo_contacto h1,
+.titulo_contacto p {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.titulo_catalogo h1,
+.titulo_oferta h1,
+.titulo_nosotros h1,
+.titulo_contacto h1 {
+    max-width: 760px;
+    margin: 0 auto 1rem auto;
+    color: #fff8dc;
+    font-size: 2.4rem;
+    line-height: 1.15;
+}
+
+.titulo_catalogo p,
+.titulo_oferta p,
+.titulo_nosotros p,
+.titulo_contacto p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: white;
+    font-size: 1.05rem;
+}
+
+/* =========================
+   INICIO
+========================= */
+
+.hero {
+    position: relative;
+    text-align: center;
+    background-image: url("../img/sitio/hero.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 340px;
+    border-radius: 14px;
+    padding: 60px 30px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(50, 82, 43, 0.185);
+}
+
+.hero h1,
+.hero p,
+.hero a {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    max-width: 760px;
+    margin: 0 auto 1rem auto;
+    color: #fff8dc;
+    font-size: 2.7rem;
+    line-height: 1.15;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.hero p {
+    max-width: 620px;
+    margin: 0 auto 1.7rem auto;
+    color: white;
+    font-size: 1.1rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.hero .boton_uno,
+.hero .boton_dos {
+    margin: 0.3rem;
+    border-radius: 10px;
+}
+
+.presentacion {
+    border-left: 5px solid #7bb342;
+}
+
+.presentacion p {
+    max-width: 850px;
+    color: #4d6844;
+}
+
+.contenedor_beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.3rem;
+}
+
+.contenedor_beneficios article {
+    background-color: white;
+    border: 1px solid #d8e3d0;
+    border-top: 5px solid #7bb342;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 10px rgba(38, 53, 31, 0.10);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contenedor_beneficios article:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(38, 53, 31, 0.16);
+}
+
+.contenedor_beneficios h3 {
+    color: #234d20;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.contenedor_beneficios p {
+    color: #4d6844;
+}
+
+.accesos_rapidos {
+    text-align: center;
+}
+
+.accesos_rapidos h2 {
+    margin-bottom: 1rem;
+}
+
+.accesos_rapidos a {
+    display: inline-block;
+    margin: 0.35rem;
+    padding: 0.75rem 1rem;
+    background-color: #2f6b2f;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.accesos_rapidos a:hover {
+    background-color: #234d20;
+    color: white;
+}
+
+/* =========================
+   FILTROS DEL CATÁLOGO
+========================= */
+
+.filtros_productos {
+    background-color: white;
+    border: 1px solid #d8e3d0;
+    border-radius: 14px;
+    padding: 1.3rem;
+    box-shadow: 0 3px 10px rgba(38, 53, 31, 0.10);
+}
+
+.filtros_productos h2 {
+    margin-bottom: 1rem;
+    color: #234d20;
+}
+
+#contenedor_filtros,
+#contenedor_filtros_subcategorias {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#contenedor_filtros {
+    gap: 0.7rem;
+}
+
+#contenedor_filtros_subcategorias {
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #d8e3d0;
+}
+
+#contenedor_filtros button {
+    background-color: #2f6b2f;
+    color: white;
+    border: 1px solid #2f6b2f;
+    border-radius: 20px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+#contenedor_filtros button:hover {
+    background-color: #234d20;
+    border-color: #234d20;
+    opacity: 1;
+}
+
+#contenedor_filtros_subcategorias button {
+    background-color: #f4f7ef;
+    color: #234d20;
+    border: 1px solid #b7c9ad;
+    border-radius: 20px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+#contenedor_filtros_subcategorias button:hover {
+    background-color: #d9f2c4;
+    border-color: #7bb342;
+    opacity: 1;
+}
+
+/* =========================
+   PRODUCTOS
+========================= */
+
+.catalogo_productos {
+    margin-top: 2rem;
+}
+
+.contenedor_productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 245px);
+    justify-content: center;
+    align-items: stretch;
+    gap: 1.7rem;
+}
+
+.tarjeta_producto {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 460px;
+    background-color: white;
+    border: 1px solid #d8e3d0;
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: 0 3px 10px rgba(38, 53, 31, 0.14);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta_producto:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 7px 18px rgba(38, 53, 31, 0.22);
+}
+
+.tarjeta_producto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #eef5e8;
+    border: 1px solid #e3ecd9;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.tarjeta_producto h3 {
+    color: #234d20;
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+}
+
+.tarjeta_producto p {
+    color: #4d6844;
+    font-size: 0.95rem;
+    margin-bottom: 0.65rem;
+}
+
+.etiqueta_oferta {
+    display: inline-block;
+    width: fit-content;
+    margin-bottom: 0.7rem;
+    padding: 0.35rem 0.7rem;
+    background-color: #f4d35e;
+    color: #1e3519;
+    border: 1px solid #e3bd35;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(244, 211, 94, 0.35);
+    font-size: 0.82rem;
+    font-weight: bold;
+}
+
+.acciones_producto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: auto;
+    padding-top: 0.8rem;
+    border-top: 1px solid #e8f0e1;
+}
+
+.selector_cantidad {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    background-color: #f4f7ef;
+    border: 1px solid #d8e3d0;
+    border-radius: 10px;
+    padding: 0.45rem;
+}
+
+.selector_cantidad button {
+    width: 38px;
+    height: 34px;
+    padding: 0;
+    background-color: #2f6b2f;
+    color: white;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.selector_cantidad button:hover {
+    background-color: #234d20;
+    opacity: 1;
+}
+
+.selector_cantidad span {
+    min-width: 75px;
+    color: #234d20;
+    font-weight: bold;
+    text-align: center;
+}
+
+.btn_agregar_carrito {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: #2f6b2f;
+    color: white;
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.btn_agregar_carrito:hover {
+    background-color: #234d20;
+    opacity: 1;
+}
+
+/* =========================
+   CARRITO
+========================= */
+
+.seccion_carrito h2 {
+    color: #234d20;
+    margin-bottom: 1.2rem;
+}
+
+#contenedor_carrito {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.item_carrito {
+    background-color: #f8fbf4;
+    border: 1px solid #d8e3d0;
+    border-left: 5px solid #7bb342;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0;
+    box-shadow: 0 2px 6px rgba(38, 53, 31, 0.08);
+}
+
+.item_carrito h3 {
+    color: #234d20;
+    font-size: 1.15rem;
+    margin-bottom: 0.6rem;
+}
+
+.item_carrito p {
+    color: #4d6844;
+    margin-bottom: 0.35rem;
+}
+
+.botones_carrito {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #d8e3d0;
+}
+
+.botones_carrito button {
+    min-width: 42px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+.botones_carrito button:hover {
+    background-color: #234d20;
+    opacity: 1;
+}
+
+.resumen_carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.2rem;
+    background-color: #f8fbf4;
+    border: 1px solid #d8e3d0;
+    border-radius: 14px;
+}
+
+.resumen_carrito p:first-child {
+    width: 100%;
+    margin-bottom: 0.2rem;
+    color: #234d20;
+    font-size: 1.35rem;
+    font-weight: bold;
+}
+
+#mensaje_carrito {
+    width: 100%;
+    margin-bottom: 0;
+    color: #b00020;
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+#btn_vaciar_carrito {
+    margin-top: 0;
+    background-color: #b00020;
+    color: white;
+    border-radius: 8px;
+}
+
+#btn_vaciar_carrito:hover {
+    background-color: #7a0016;
+    opacity: 1;
+}
+
+#btn_confirmar_pedido {
+    padding: 0.7rem 1rem;
+    background-color: #2f6b2f;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#btn_confirmar_pedido:hover {
+    background-color: #234d20;
+    opacity: 1;
+}
+
+/* =========================
+   CONFIRMAR PEDIDO
+========================= */
+
+.contenedor_confirmacion {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: 2rem;
+}
+
+.formulario_pedido,
+.resumen_pedido_confirmacion {
+    margin-bottom: 0;
+}
+
+.formulario_pedido h2,
+.resumen_pedido_confirmacion h2 {
+    color: #234d20;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.formulario_pedido form,
+.caja_resumen_pedido {
+    background-color: white;
+    border: 1px solid #d8e3d0;
+    border-radius: 14px;
+    padding: 1.5rem;
+    box-shadow: 0 3px 10px rgba(38, 53, 31, 0.10);
+}
+
+.caja_resumen_pedido {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* =========================
+   FORMULARIO DE PEDIDO
+========================= */
+
+.campo_formulario {
+    margin-bottom: 1.1rem;
+}
+
+.campo_formulario label {
+    display: block;
+    color: #234d20;
+    font-weight: bold;
+    margin-bottom: 0.35rem;
+}
+
+.campo_formulario input,
+.campo_formulario select,
+.campo_formulario textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #fbfdf8;
+    color: #26351f;
+    border: 1px solid #b7c9ad;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.campo_formulario input:focus,
+.campo_formulario select:focus,
+.campo_formulario textarea:focus {
+    outline: none;
+    background-color: white;
+    border-color: #2f6b2f;
+    box-shadow: 0 0 0 3px rgba(47, 107, 47, 0.18);
+}
+
+.campo_formulario input[type="checkbox"] {
+    width: auto;
+    margin-right: 0.4rem;
+}
+
+input[type="checkbox"].campo_invalido {
+    outline: 2px solid #b00020;
+    outline-offset: 3px;
+}
+
+.ayuda_formulario {
+    color: #4d6844;
+    font-size: 0.9rem;
+    margin-top: 0.35rem;
+}
+
+.mensaje_error {
+    display: block;
+    color: #b00020;
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-top: 0.35rem;
+}
+
+.mensaje_formulario {
+    display: none;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    background-color: #fff5f5;
+    color: #b00020;
+    border-left: 4px solid #b00020;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.mensaje_formulario:not(:empty) {
+    display: block;
+}
+
+.campo_invalido {
+    background-color: #fff5f5 !important;
+    border: 2px solid #b00020 !important;
+}
+
+.formulario_pedido button[type="submit"] {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background-color: #2f6b2f;
+    color: white;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.formulario_pedido button[type="submit"]:hover {
+    background-color: #234d20;
+    opacity: 1;
+}
+
+/* =========================
+   RESUMEN DEL PEDIDO
+========================= */
+
+#contenedor_resumen_pedido {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.4rem;
+}
+
+.item_resumen_pedido {
+    background-color: #f8fbf4;
+    border: 1px solid #d8e3d0;
+    border-radius: 10px;
+    padding: 0.9rem;
+    margin-bottom: 0.8rem;
+}
+
+.item_resumen_pedido h3 {
+    color: #234d20;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.item_resumen_pedido p {
+    color: #4d6844;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+}
+
+.totales_resumen_pedido {
+    flex-shrink: 0;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: #f4f7ef;
+    border: 1px solid #d8e3d0;
+    border-radius: 10px;
+}
+
+.totales_resumen_pedido p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    color: #26351f;
+    font-weight: bold;
+}
+
+.total_final_resumen {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    color: #234d20;
+    border-top: 1px solid #b7c9ad;
+    font-size: 1.25rem;
+}
+
+.total_final_resumen span {
+    color: #2f6b2f;
+}
+
+.link_volver_catalogo {
+    display: inline-block;
+    margin-top: 0.8rem;
+    padding: 0.7rem 1rem;
+    background-color: #2f6b2f;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.link_volver_catalogo:hover {
+    background-color: #234d20;
+}
+
+/* =========================
+   NOSOTROS
+========================= */
+
+.historia_local {
+    border-left: 5px solid #7bb342;
+}
+
+.historia_local p {
+    max-width: 850px;
+    color: #4d6844;
+}
+
+.valores_local h2 {
+    color: #234d20;
+    margin-bottom: 1.2rem;
+}
+
+.valores_local article {
+    background-color: #f8fbf4;
+    border: 1px solid #d8e3d0;
+    border-left: 5px solid #7bb342;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.valores_local article:last-child {
+    margin-bottom: 0;
+}
+
+.valores_local h3 {
+    color: #234d20;
+    margin-bottom: 0.4rem;
+}
+
+.valores_local p {
+    color: #4d6844;
+}
+
+/* =========================
+   CONTACTO
+========================= */
+
+.datos_contacto,
+.horarios,
+.ubicacion {
+    border-left: 5px solid #7bb342;
+    background-color: white;
+}
+
+.datos_contacto h2,
+.horarios h2,
+.ubicacion h2 {
+    color: #234d20;
+    margin-bottom: 1rem;
+}
+
+.datos_contacto p,
+.horarios p,
+.ubicacion p {
+    color: #4d6844;
+    margin-bottom: 0.6rem;
+}
+
+.datos_contacto strong {
+    color: #234d20;
+}
+
+.contenedor_mapa {
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #d6d6d6;
+}
+
+.contenedor_mapa iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.pie_pagina {
+    margin-top: 3rem;
+    background: linear-gradient(90deg, #1e3519, #234d20);
+    color: white;
+    border-top: 4px solid #f4d35e;
+}
+
+.contenedor_pie_pagina {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.2fr 1fr;
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.2rem 1rem;
+}
+
+.info_pie_pagina,
+.menu_pie_pagina,
+.contacto_pie_pagina,
+.redes_sociales_pie_pagina {
+    padding: 0.5rem;
+}
+
+.pie_pagina h2,
+.pie_pagina h3 {
+    color: #f4d35e;
+    margin-bottom: 0.8rem;
+}
+
+.pie_pagina p {
+    color: #e8f5dc;
+    margin-bottom: 0.45rem;
+    font-size: 0.95rem;
+}
+
+.pie_pagina a {
+    display: block;
+    color: #d9f2c4;
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+}
+
+.pie_pagina a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.redes_sociales_pie_pagina a {
+    width: fit-content;
+    padding: 0.4rem 0.75rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+.redes_sociales_pie_pagina a:hover {
+    background-color: white;
+    color: #234d20;
+    text-decoration: none;
+}
+
+.derechos_pie_pagina {
+    background-color: #162813;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    padding: 1rem;
+}
+
+.derechos_pie_pagina p {
+    margin-bottom: 0;
+    color: #d9f2c4;
+    font-size: 0.9rem;
+}
+
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .encabezado {
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .nombre_sitio {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+    }
+
+    .menu_principal {
+        width: 100%;
+        order: 2;
+    }
+
+    .menu_principal ul {
+        width: 100%;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .menu_principal a {
+        background-color: #2f6b2f;
+    }
+
+    .menu_principal a.activo {
+        background-color: #f4d35e;
+        color: #1e3519;
+    }
+
+    .redes_sociales_header {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        order: 3;
+    }
+
+    .resumen_carrito_header {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    .contenedor_pie_pagina {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    main {
+        padding: 1rem;
+    }
+
+    .hero {
+        padding: 3rem 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .titulo_catalogo,
+    .titulo_oferta,
+    .titulo_nosotros,
+    .titulo_contacto {
+        padding: 3rem 1.5rem;
+    }
+
+    .titulo_catalogo h1,
+    .titulo_oferta h1,
+    .titulo_nosotros h1,
+    .titulo_contacto h1 {
+        font-size: 2.1rem;
+    }
+
+    .contenedor_beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    #contenedor_filtros,
+    #contenedor_filtros_subcategorias {
+        flex-direction: column;
+    }
+
+    #contenedor_filtros button,
+    #contenedor_filtros_subcategorias button {
+        width: 100%;
+    }
+
+    .contenedor_confirmacion {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .formulario_pedido form,
+    .caja_resumen_pedido {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .contenedor_productos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .seccion_carrito {
+        padding: 1rem;
+    }
+
+    .botones_carrito button {
+        flex: 1;
+    }
+
+    .resumen_carrito {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #btn_vaciar_carrito,
+    #btn_confirmar_pedido {
+        width: 100%;
+    }
+
+    .contenedor_pie_pagina {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .redes_sociales_pie_pagina a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .historia_local,
+    .valores_local,
+    .datos_contacto,
+    .horarios,
+    .ubicacion {
+        padding: 1rem;
+    }
+
+    .historia_local h2,
+    .valores_local h2,
+    .datos_contacto h2,
+    .horarios h2,
+    .ubicacion h2 {
+        font-size: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .nombre_sitio img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .nombre_sitio a {
+        font-size: 1.5rem;
+    }
+
+    .menu_principal ul {
+        flex-direction: column;
+    }
+
+    .menu_principal li,
+    .menu_principal a {
+        width: 100%;
+    }
+
+    .resumen_carrito_header {
+        width: min(320px, 92vw);
+    }
+
+    .hero {
+        padding: 2.4rem 1rem;
+    }
+
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .titulo_catalogo,
+    .titulo_oferta,
+    .titulo_nosotros,
+    .titulo_contacto {
+        padding: 2.4rem 1rem;
+    }
+
+    .titulo_catalogo h1,
+    .titulo_oferta h1,
+    .titulo_nosotros h1,
+    .titulo_contacto h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero .boton_uno,
+    .hero .boton_dos,
+    .accesos_rapidos a {
+        display: block;
+        width: 100%;
+        margin: 0.5rem 0;
+    }
+}

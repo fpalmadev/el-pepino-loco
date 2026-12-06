@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Pepino Loco - Catálogo</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/productos.js" defer></script>
+    <script src="js/carrito.js" defer></script>
+    <script src="js/tarjeta_producto.js" defer></script>
+    <script src="js/catalogo.js" defer></script>
+    <script src="js/main.js" defer></script>
+
+</head>
+
+<body>
+
+    <header class="encabezado">
+
+        <div class="nombre_sitio">
+            <img src="img/logos/logo_pepino.PNG" alt="Logo del Pepino Loco">
+            <div>
+                <a href="index.html">El Pepino Loco</a>
+                <p>Verdulería y frutería</p>
+            </div>
+        </div>
+
+        <nav class="menu_principal">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="catalogo.html" class="activo">Catálogo</a></li>
+                <li><a href="ofertas.html">Ofertas</a></li>
+                <li class="item_carrito_header">
+                    <a href="carrito.html" id="enlace_carrito_header">
+                        Carrito <span id="contador_carrito" class="contador_carrito">0</span>
+                    </a>
+                    <div id="resumen_carrito_header" class="resumen_carrito_header oculto">
+                    </div>
+                </li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="redes_sociales_header">
+            <a href="https://www.instagram.com/elpepinoloco2191/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://wa.me/5492996355279" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="titulo_pagina titulo_catalogo">
+
+            <h1>Catálogo de productos</h1>
+            <p>Explorá los productos disponibles, filtrá por categoría y agregá al carrito lo que quieras pedir.</p>
+
+        </section>
+
+        <section class="filtros_productos">
+
+            <h2>Categorías</h2>
+
+            <div id="contenedor_filtros">
+            </div>
+
+            <div id="contenedor_filtros_subcategorias">
+            </div>
+
+        </section>
+
+        <section class="catalogo_productos">
+
+            <h2>Productos disponibles</h2>
+
+            <div id="contenedor_productos" class="contenedor_productos">
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie_pagina">
+
+        <div class="contenedor_pie_pagina">
+
+            <div class="info_pie_pagina">
+                <h2>El Pepino Loco</h2>
+                <p>Verdulería y frutería</p>
+                <p>Pedidos online con retiro en local o envío a domicilio.</p>
+            </div>
+
+            <div class="menu_pie_pagina">
+                <h3>Secciones</h3>
+
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="ofertas.html">Ofertas</a></li>
+                    <li><a href="carrito.html">Carrito</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="contacto_pie_pagina">
+                <h3>Contacto</h3>
+                
+                <p>Dirección: Gral. Manuel Belgrano 2191</p>
+                <p>WhatsApp: 2996355279</p>
+                <p>Horarios:</p>
+                <p>Lunes a sábados: 08:00 a 21:00</p>
+                <p>Domingos y Feriados: 08:00 a 13:30</p>
+                <p>Email: elpepinoloco2191@gmail.com</p>
+            </div>
+
+            <div class="redes_sociales_pie_pagina">
+                <h3>Redes sociales</h3>
+
+                <a href="https://www.instagram.com/elpepinoloco2191/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+                <a href="https://wa.me/5492996355279" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+
+        </div>
+
+        <div class="derechos_pie_pagina">
+            <p>&copy; 2026 El Pepino Loco. Todos los derechos reservados.</p>
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
